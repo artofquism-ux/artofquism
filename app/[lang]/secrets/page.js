@@ -142,25 +142,21 @@ export default function SecretsPage() {
   </div>
 )}
 
- {/* VIDEO */}
-    {block.type === "video" && (
-      <div className="video-wrap">
 
-if (!block.src) return null;
+{/* VIDEO */}
+{block.type === "video" && block.src && (
+  <div className="video-wrap">
+    <video
+      controls
+      playsInline
+      preload="metadata"
+      style={{ width: "100%" }}
+    >
+      <source src={block.src} type="video/mp4" />
+    </video>
+  </div>
+)}
 
-return (
-  <video
-    controls
-    playsInline
-    preload="metadata"
-    style={{ width: "100%" }}
-  >
-    <source src={block.src} type="video/mp4" />
-  </video>
-);
-
-      </div>
-    )}
 
     {/* IMAGES */}
     {block.type === "images" && (
